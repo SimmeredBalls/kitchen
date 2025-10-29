@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, Button, StyleSheet } from 'react-native';
 import { usePizzaContext } from '../../context/PizzaContext'; 
-
+import { Link } from 'expo-router';
 
 const OrderRow = ({ name, typeKey, count, orderHandler }) => (
   <View style={styles.row}>
@@ -46,6 +46,10 @@ export default function Dining() {
         count={pizzas.plainCheese}
         orderHandler={orderPizza}
       />
+
+      <Link href="(kitchen)" style={styles.link}> 
+        <Text style={styles.linkText}>Back to Kitchen</Text>
+      </Link>
     </View>
   );
 }
@@ -67,6 +71,9 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     marginTop: 15,
     marginBottom: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: '#ccc',
+    paddingBottom: 5,
   },
   row: {
     flexDirection: 'row',
@@ -85,5 +92,17 @@ const styles = StyleSheet.create({
     fontSize: 16,
     flex: 1,
     textAlign: 'center',
-  }
+  },
+  link: {
+    marginTop: 30,
+    alignSelf: 'center',
+    backgroundColor: '#3498db',
+    padding: 15,
+    borderRadius: 8,
+  },
+  linkText: {
+    fontSize: 18,
+    color: '#fff',
+    fontWeight: 'bold',
+  },
 });

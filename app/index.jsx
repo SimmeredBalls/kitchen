@@ -7,11 +7,11 @@ export default function Index() {
 
       <Text>Pizza Restaurant</Text>
 
-      <Link href="/Kitchen" style={styles.link}>
+      <Link href="(kitchen)" style={styles.link}>
         <Text style={styles.linkText}>Go to the Kitchen 🍽️</Text>
       </Link>
 
-      <Link href="/Dining" style={styles.link}>
+      <Link href="(dining)" style={styles.link}>
         <Text style={styles.linkText}>Go to the Dining Room 🥂</Text>
       </Link>
 
