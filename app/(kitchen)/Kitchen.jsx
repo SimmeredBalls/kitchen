@@ -1,21 +1,17 @@
 import { usePizzaContext } from '../../context/PizzaContext';
 import { StyleSheet, Text, View, Button, Alert } from 'react-native';
 import React, { useState } from 'react';
+import { Link } from 'expo-router';
 
 const Kitchen = () => {
 
-  const { addPizza } = usePizzaContext();
+  const { pizzas, addPizza } = usePizzaContext();
 
   const [doughCount, setDoughCount] = useState(10); 
   const [sauceCount, setSauceCount] = useState(10);
   const [cheeseCount, setCheeseCount] = useState(50);
   const [pepperoniCount, setPepperoniCount] = useState(50);
   const [basilCount, setBasilCount] = useState(50); 
-
-
-  const [pepperoniPizza, setPepperoniPizza] = useState(0);
-  const [margheritaPizza, setMargheritaPizza] = useState(0);
-  const [plainCheesePizza, setPlainCheesePizza] = useState(0);
 
 
 
@@ -35,7 +31,6 @@ const Kitchen = () => {
       setPepperoniCount(p => p - requiredPepperoni);
       
 
-      setPepperoniPizza(p => p + 1);
       addPizza('pepperoni');
     } else {
       Alert.alert("Out of Stock!");
@@ -58,7 +53,6 @@ const Kitchen = () => {
       setBasilCount(b => b - requiredBasil);
       
 
-      setMargheritaPizza(p => p + 1);
       addPizza('margherita');
     } else {
       Alert.alert("Out of Stock!");
@@ -78,7 +72,6 @@ const Kitchen = () => {
       setCheeseCount(c => c - requiredCheese);
       
 
-      setPlainCheesePizza(p => p + 1);
       addPizza('plainCheese')
     } else {
       Alert.alert("Out of Stock!");
@@ -130,19 +123,23 @@ const Kitchen = () => {
       
       <PizzaRow 
         name="Pepperoni Pizza" 
-        count={pepperoniPizza} 
+        count={pizzas.pepperoni} 
         onPressHandler={makePepperoniPizza} 
       />
       <PizzaRow 
         name="Margherita Pizza" 
-        count={margheritaPizza} 
+        count={pizzas.margherita} 
         onPressHandler={makeMargheritaPizza} 
       />
       <PizzaRow 
         name="Plain Cheese Pizza" 
-        count={plainCheesePizza} 
+        count={pizzas.plainCheese} 
         onPressHandler={makePlainCheesePizza} 
       />
+
+      <Link href="/Dining" style={styles.link}> 
+        <Text style={styles.linkText}>Dining</Text>
+      </Link>
     </View>
   );
 };
@@ -188,5 +185,18 @@ const styles = StyleSheet.create({
         fontWeight: '500',
         flex: 1,
         marginRight: 10,
-    }
+    },
+    link: {
+      marginTop: 30,
+      alignSelf: 'center',
+      backgroundColor: '#f39c12',
+      padding: 15,
+      borderRadius: 8,
+    },
+    linkText: {
+      fontSize: 18,
+      color: '#fff',
+      fontWeight: 'bold',
+
+    },
 });
